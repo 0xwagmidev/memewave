@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MemeWave – Ride The Wave</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --pink: #ec3778;
+      --pink-light: #f04e8a;
+      --lime: #84cf36;
+      --white: #ffffff;
+      --dark: #1a1a1a;
+      --gray-border: #d0d5dd;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--pink);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    .page-wrapper {
+      max-width: 1440px;
+      margin: 0 auto;
+      background: var(--pink);
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      background: linear-gradient(180deg, #f0508b 0%, var(--pink) 40%, var(--pink) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 40px;
+    }
+
+    /* Giant MEME WAVE text */
+    .hero-text {
+      font-weight: 800;
+      font-size: clamp(100px, 18vw, 260px);
+      text-transform: uppercase;
+      line-height: 0.88;
+      letter-spacing: -4px;
+      text-align: center;
+      color: var(--white);
+      position: relative;
+      z-index: 1;
+      user-select: none;
+    }
+
+    /* Mascot overlapping the text */
+    .hero-mascot {
+      position: absolute;
+      left: 54%;
+      top: 47%;
+      transform: translate(-50%, -50%);
+      width: 379px;
+      aspect-ratio: 0.9084 / 1;
+      z-index: 3;
+      filter: drop-shadow(4px 12px 0px rgba(0,0,0,0.25));
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translate(-50%, -50%) translateY(0); }
+      50% { transform: translate(-50%, -50%) translateY(-18px); }
+    }
+
+    /* Top-right nav: BUY + social icons */
+    .nav-top-right {
+      position: absolute;
+      top: 40px;
+      right: 50px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      z-index: 10;
+    }
+
+    .btn-buy {
+      background: var(--white);
+      color: var(--pink);
+      font-weight: 800;
+      font-size: 16px;
+      padding: 14px 38px;
+      border-radius: 161px;
+      border: none;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: inline-block;
+    }
+    .btn-buy:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    }
+
+    .nav-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.3s, transform 0.2s;
+      opacity: 0.85;
+    }
+    .nav-icon:hover { opacity: 1; transform: translateY(-2px); }
+    .nav-icon svg { width: 28px; height: 28px; fill: var(--white); }
+    .nav-icon img { width: 28px; height: 28px; }
+
+    /* Bottom-left nav: WHITEPAPER + GitHub */
+    .nav-bottom-left {
+      position: absolute;
+      bottom: 40px;
+      left: 50px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      z-index: 10;
+    }
+
+    .btn-whitepaper {
+      background: var(--white);
+      color: var(--pink);
+      font-weight: 800;
+      font-size: 16px;
+      padding: 14px 38px;
+      border-radius: 161px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: inline-block;
+    }
+    .btn-whitepaper:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    }
+
+    /* ===== MARQUEE ===== */
+    .marquee-container {
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 14px 0;
+    }
+
+    .marquee-track {
+      display: inline-flex;
+      animation: marquee 30s linear infinite;
+    }
+
+    .marquee-track span {
+      font-weight: 500;
+      font-size: 64px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.12);
+      padding: 0 40px;
+      flex-shrink: 0;
+    }
+
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ===== GRADIENT CONTAINER (About + Features) ===== */
+    .gradient-container {
+      background: linear-gradient(180deg, var(--lime) 0%, var(--pink) 100%);
+      border-top-left-radius: 32px;
+      border-top-right-radius: 32px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .gradient-container::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 81px;
+      background: linear-gradient(0deg, var(--pink) 17%, rgba(237,55,121,0) 100%);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* ===== ABOUT ===== */
+    .about-section {
+      padding: 120px 60px 80px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .about-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 60px;
+    }
+
+    .about-text { flex: 1; min-width: 0; }
+    .about-text .section-title { text-align: left; }
+    .about-text .section-desc { text-align: left; margin: 0; }
+
+    .about-image { flex-shrink: 0; width: 420px; }
+    .about-image img {
+      width: 100%;
+      height: auto;
+      filter: drop-shadow(19px 5px 0px rgba(0,0,0,0.25));
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-14px); }
+    }
+
+    .section-title {
+      font-weight: 800;
+      font-size: 42px;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      margin-bottom: 24px;
+      text-align: center;
+    }
+
+    .section-desc {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 400;
+      font-size: 17px;
+      line-height: 1.8;
+      opacity: 0.95;
+    }
+
+    /* ===== FEATURES ===== */
+    .features-section {
+      padding: 60px 60px 120px;
+      max-width: 1280px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(50px, 1fr));
+      gap: 20px;
+      margin-top: 50px;
+    }
+
+    .feature-card {
+      background: linear-gradient(253deg, #ffd9e6 0%, rgb(243,126,169) 100%);
+      border-radius: 38px;
+      border: 6px solid var(--white);
+      box-shadow: 0 0 20px rgba(0,0,0,0.06);
+      transition: transform 0.3s;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .feature-card:nth-child(1) { grid-column: auto / span 2; }
+    .feature-card:nth-child(4) { grid-column: auto / span 2; }
+    .feature-card:hover { transform: translateY(-5px); }
+
+    .feature-img-area {
+      width: 100%;
+      height: 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .feature-img-area img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(2px 6px 0px rgba(0,0,0,0.12));
+    }
+
+    .feature-content { padding: 0 32px 32px; }
+
+    .feature-title {
+      font-weight: 700;
+      font-size: 22px;
+      margin-bottom: 10px;
+      color: var(--white);
+    }
+
+    .feature-desc {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 400;
+      font-size: 14px;
+      line-height: 1.7;
+      color: rgba(255,255,255,0.85);
+    }
+
+    /* ===== TOKENOMICS ===== */
+    .tokenomics-outer {
+      background: linear-gradient(180deg, var(--pink) 0%, rgb(236,55,120) 100%);
+      padding: 60px 60px 100px;
+    }
+
+    .tokenomics-card {
+      max-width: 1160px;
+      margin: 0 auto;
+      background: var(--white);
+      border-radius: 26px;
+      padding: 50px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.06);
+      color: var(--dark);
+    }
+
+    .tokenomics-card .section-title {
+      color: var(--dark);
+      margin-bottom: 36px;
+    }
+
+    .token-info-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding-bottom: 30px;
+      margin-bottom: 30px;
+      border-bottom: 1px solid var(--gray-border);
+    }
+
+    .token-info-item {
+      text-align: center;
+      padding: 10px 12px;
+      position: relative;
+    }
+
+    .token-info-item:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: 10%;
+      height: 80%;
+      width: 1px;
+      background: var(--gray-border);
+    }
+
+    .token-info-label {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 400;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #999;
+      margin-bottom: 8px;
+    }
+
+    .token-info-value {
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--dark);
+      word-break: break-all;
+    }
+
+    .distribution-title {
+      font-weight: 700;
+      font-size: 20px;
+      color: var(--dark);
+      margin-bottom: 20px;
+    }
+
+    .distribution-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .distribution-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 20px;
+      background: #f5f5f5;
+      border-radius: 14px;
+    }
+
+    .distribution-item .label {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 500;
+      font-size: 15px;
+      color: #333;
+    }
+
+    .distribution-item .percentage {
+      font-weight: 700;
+      font-size: 20px;
+      color: var(--pink);
+    }
+
+    /* ===== FOOTER ===== */
+    .footer-marquee .marquee-track span {
+      color: rgba(0,0,0,0.06);
+    }
+
+    .footer-area {
+      background: #f5f5f5;
+      text-align: center;
+      padding: 60px 60px 150px;
+      color: var(--dark);
+    }
+
+    .footer-brand {
+      font-weight: 800;
+      font-size: 48px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      color: var(--dark);
+    }
+
+    .footer-social {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 30px;
+    }
+
+    .footer-social a {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--pink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s, background 0.3s;
+    }
+    .footer-social a:hover { transform: translateY(-2px); background: #d42e6a; }
+    .footer-social a svg { width: 20px; height: 20px; fill: white; }
+
+    .footer-copy {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 400;
+      font-size: 14px;
+      color: #999;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1080px) {
+      .hero-mascot { width: 300px; }
+      .about-inner { flex-direction: column; text-align: center; gap: 40px; }
+      .about-text .section-title, .about-text .section-desc { text-align: center; }
+      .about-image { width: 320px; }
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+      .feature-card:nth-child(1), .feature-card:nth-child(4) { grid-column: auto / span 1; }
+      .token-info-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media (max-width: 810px) {
+      .hero { padding: 30px; min-height: 80vh; }
+      .hero-mascot { width: 220px; }
+      .nav-top-right { top: 20px; right: 20px; gap: 14px; }
+      .nav-bottom-left { bottom: 20px; left: 20px; gap: 14px; }
+      .btn-buy, .btn-whitepaper { padding: 10px 24px; font-size: 13px; }
+      .nav-icon svg, .nav-icon img { width: 22px; height: 22px; }
+      .marquee-track span { font-size: 44px; }
+      .about-section { padding: 80px 30px 60px; }
+      .about-image { width: 260px; }
+      .section-title { font-size: 32px; letter-spacing: 2px; }
+      .section-desc { font-size: 15px; }
+      .features-section { padding: 40px 30px 80px; }
+      .features-grid { gap: 16px; }
+      .tokenomics-outer { padding: 40px 30px 80px; }
+      .tokenomics-card { padding: 30px 20px; }
+      .token-info-grid { grid-template-columns: repeat(2, 1fr); row-gap: 15px; }
+      .token-info-item::after { display: none !important; }
+      .token-info-item { border-bottom: 1px solid var(--gray-border); padding-bottom: 12px; }
+      .footer-area { padding: 40px 30px 100px; }
+    }
+
+    @media (max-width: 480px) {
+      .hero-mascot { width: 180px; }
+      .nav-top-right { gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+      .nav-bottom-left { gap: 10px; }
+      .btn-buy, .btn-whitepaper { padding: 8px 18px; font-size: 11px; }
+      .nav-icon svg, .nav-icon img { width: 20px; height: 20px; }
+      .marquee-track span { font-size: 32px; padding: 0 16px; }
+      .section-title { font-size: 26px; }
+      .features-grid { grid-template-columns: 1fr; }
+      .token-info-grid { grid-template-columns: 1fr 1fr; }
+      .footer-brand { font-size: 28px; }
+    }
+  </style>
+</head>
+<body>
+<div class="page-wrapper">
+
+  <!-- ==================== HERO ==================== -->
+  <section class="hero">
+
+    <!-- Top-right: BUY + social icons -->
+    <nav class="nav-top-right">
+      <a href="#" class="btn-buy">BUY</a>
+      <a href="#" class="nav-icon" aria-label="Telegram">
+        <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 000 12a12 12 0 0012 12 12 12 0 0012-12A12 12 0 0012 0h-.056zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 01.171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+      </a>
+      <a href="#" class="nav-icon" aria-label="Twitter/X">
+        <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+      </a>
+      <!-- DexScreener -->
+      <a href="#" target="_blank" class="nav-icon" aria-label="DexScreener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M8 12c0-2.2 1.8-4 4-4s4 1.8 4 4-1.8 4-4 4" stroke-linecap="round"/><circle cx="12" cy="12" r="1.5" fill="white" stroke="none"/></svg>
+      </a>
+      <!-- DexTools -->
+      <a href="#" target="_blank" class="nav-icon" aria-label="DexTools">
+        <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </nav>
+
+    <!-- Giant MEME WAVE text -->
+    <div class="hero-text">
+      MEME<br>WAVE
+    </div>
+
+    <!-- Mascot overlapping the text -->
+    <img src="https://framerusercontent.com/images/wcLmf3Nmnv1HwrTKZxQg5HXQ.png" alt="MemeWave Mascot" class="hero-mascot" />
+
+    <!-- Bottom-left: WHITEPAPER + GitHub -->
+    <nav class="nav-bottom-left">
+      <a href="#" class="btn-whitepaper">WHITEPAPER</a>
+      <a href="#" class="nav-icon" aria-label="GitHub">
+        <svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+      </a>
+    </nav>
+
+  </section>
+
+  <!-- MARQUEE 1 -->
+  <div class="marquee-container">
+    <div class="marquee-track">
+      <span>RIDE THE WAVE</span><span>MEME WAVE</span><span>RIDE THE WAVE</span><span>MEME WAVE</span><span>RIDE THE WAVE</span><span>MEME WAVE</span><span>RIDE THE WAVE</span><span>MEME WAVE</span><span>RIDE THE WAVE</span><span>MEME WAVE</span><span>RIDE THE WAVE</span><span>MEME WAVE</span>
+    </div>
+  </div>
+
+  <!-- ==================== GRADIENT CONTAINER ==================== -->
+  <div class="gradient-container">
+
+    <!-- ABOUT -->
+    <section class="about-section">
+      <div class="about-inner">
+        <div class="about-text">
+          <h2 class="section-title">WHAT IS MEME WAVE?</h2>
+          <p class="section-desc">
+            The ultimate playground for meme creators, blending cutting-edge AI with the viral power of blockchain. Whether you're crafting next-gen memes with our AI tools, turning them into dynamic NFTs, or earning rewards for your creativity, we've got you covered.
+          </p>
+        </div>
+        <div class="about-image">
+          <img src="https://framerusercontent.com/images/ECW8y8oQ9Fhz8RZmiPQoEb9Qos.png" alt="MemeWave Illustration" />
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="features-section">
+      <h2 class="section-title">CORE FEATURES</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-img-area">
+            <img src="https://framerusercontent.com/images/MhaPCruOGMULw1pmggmSeo3vc.png" alt="AI Meme Generator" />
+          </div>
+          <div class="feature-content">
+            <h3 class="feature-title">AI Meme Generator</h3>
+            <p class="feature-desc">Instantly generates memes using text, images, or prompts. Features include animated meme creation, custom templates, AI voiceovers, and trend-based optimization.</p>
+          </div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-img-area">
+            <img src="https://framerusercontent.com/images/OPuXtyW1sPoqpnyCZYcW2M68XkI.png" alt="Meme-to-Earn" />
+          </div>
+          <div class="feature-content">
+            <h3 class="feature-title">Meme-to-Earn Mechanism</h3>
+            <p class="feature-desc">Rewards users with $MemeWave tokens for creating viral memes, competing in weekly battles, and sharing content to boost engagement.</p>
+          </div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-img-area">
+            <img src="https://framerusercontent.com/images/ktZl6ND8RPnKiNiMoJrfyqV9QLM.png" alt="NFT Marketplace" />
+          </div>
+          <div class="feature-content">
+            <h3 class="feature-title">MemeWave NFT Marketplace</h3>
+            <p class="feature-desc">Transforms memes into dynamic NFTs that evolve based on interactions like likes and shares. NFTs are tradable in rarity tiers.</p>
+          </div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-img-area">
+            <img src="https://framerusercontent.com/images/wCiaUdyOzIAxCxgExWhnCpvmnU.png" alt="AI Meme Agents" />
+          </div>
+          <div class="feature-content">
+            <h3 class="feature-title">AI Meme Agents</h3>
+            <p class="feature-desc">Keep track of tenant information and lease agreements without hassle. Our app allows you to store and manage all necessary details.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- MARQUEE 2 -->
+  <div class="marquee-container">
+    <div class="marquee-track" style="animation-direction: reverse;">
+      <span>RIDE THE WAVE</span><span>MEME WAVE</span><span>RIDE THE WAVE</span><span>MEME WAVE</span><span>RIDE THE WAVE</span><span>MEME WAVE</span><span>RIDE THE WAVE</span><span>MEME WAVE</span><span>RIDE THE WAVE</span><span>MEME WAVE</span><span>RIDE THE WAVE</span><span>MEME WAVE</span>
+    </div>
+  </div>
+
+  <!-- ==================== TOKENOMICS ==================== -->
+  <div class="tokenomics-outer">
+    <div class="tokenomics-card">
+      <h2 class="section-title">TOKENOMICS</h2>
+      <div class="token-info-grid">
+        <div class="token-info-item">
+          <div class="token-info-label">Contract</div>
+          <div class="token-info-value" style="font-size:11px;color:#bbb;">CONTRACT GOES HERE</div>
+        </div>
+        <div class="token-info-item">
+          <div class="token-info-label">Ticker</div>
+          <div class="token-info-value">$MEMEWAVE</div>
+        </div>
+        <div class="token-info-item">
+          <div class="token-info-label">Token Supply</div>
+          <div class="token-info-value">1,000,000,000</div>
+        </div>
+        <div class="token-info-item">
+          <div class="token-info-label">Taxes</div>
+          <div class="token-info-value">0/0</div>
+        </div>
+        <div class="token-info-item">
+          <div class="token-info-label">Blockchain</div>
+          <div class="token-info-value">SOLANA</div>
+        </div>
+      </div>
+      <div class="distribution-title">Token Distribution</div>
+      <div class="distribution-list">
+        <div class="distribution-item">
+          <span class="label">Community Rewards &amp; Incentives</span>
+          <span class="percentage">40%</span>
+        </div>
+        <div class="distribution-item">
+          <span class="label">Marketing &amp; Partnerships</span>
+          <span class="percentage">20%</span>
+        </div>
+        <div class="distribution-item">
+          <span class="label">Development</span>
+          <span class="percentage">20%</span>
+        </div>
+        <div class="distribution-item">
+          <span class="label">Liquidity</span>
+          <span class="percentage">10%</span>
+        </div>
+        <div class="distribution-item">
+          <span class="label">Team Allocation (vested)</span>
+          <span class="percentage">10%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MARQUEE 3 (footer) -->
+  <div class="marquee-container footer-marquee" style="background:#f5f5f5; padding:30px 0;">
+    <div class="marquee-track">
+      <span>RIDE THE WAVE</span><span>MEME WAVE</span><span>RIDE THE WAVE</span><span>MEME WAVE</span><span>RIDE THE WAVE</span><span>MEME WAVE</span><span>RIDE THE WAVE</span><span>MEME WAVE</span><span>RIDE THE WAVE</span><span>MEME WAVE</span><span>RIDE THE WAVE</span><span>MEME WAVE</span>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer-area">
+    <div class="footer-brand">MEMEWAVE</div>
+    <div class="footer-social">
+      <a href="#" aria-label="Telegram">
+        <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 000 12a12 12 0 0012 12 12 12 0 0012-12A12 12 0 0012 0h-.056zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 01.171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+      </a>
+      <a href="#" aria-label="Twitter/X">
+        <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+      </a>
+      <a href="#" aria-label="GitHub">
+        <svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+      </a>
+    </div>
+    <p class="footer-copy">All Rights Reserved, 2026</p>
+  </footer>
+
+</div>
+</body>
+</html>
